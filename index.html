@@ -5,14 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Idul Fitri 1447H | Sagos</title>
 
+    <!-- Preconnect untuk mempercepat koneksi ke server eksternal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
+    
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .serif { font-family: 'Playfair Display', serif; }
@@ -87,15 +92,20 @@
         .btn-shine:hover::after {
             left: 100%;
         }
+
+        /* Loading indicator dipercepat transisinya */
+        #loader {
+            transition: opacity 0.3s ease-out, visibility 0.3s;
+        }
     </style>
 </head>
 
 <body class="bg-mesh text-slate-800 overflow-x-hidden">
 
     <!-- PRELOADER -->
-    <div id="loader" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center transition-opacity duration-700">
-        <div class="w-16 h-16 border-4 border-lime-100 border-t-green-600 rounded-full animate-spin mb-4"></div>
-        <p class="text-[10px] font-bold tracking-[0.4em] text-green-800 animate-pulse uppercase">Mohon Tunggu...</p>
+    <div id="loader" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center">
+        <div class="w-12 h-12 border-4 border-lime-100 border-t-green-600 rounded-full animate-spin mb-4"></div>
+        <p class="text-[9px] font-bold tracking-[0.4em] text-green-800 animate-pulse uppercase">Memuat...</p>
     </div>
 
     <!-- NAVIGASI -->
@@ -127,7 +137,6 @@
     <section id="home" class="relative min-h-screen flex items-center px-6 pt-20 overflow-hidden">
         <div class="absolute inset-0 hero-pattern pointer-events-none"></div>
         
-        <!-- Elemen Dekoratif Animatif -->
         <div class="absolute top-[15%] right-[10%] text-lime-300 opacity-30 floating">
             <i data-lucide="sun" class="w-32 h-32"></i>
         </div>
@@ -159,17 +168,16 @@
                 </div>
             </div>
 
-            <!-- Visual Hero -->
             <div class="relative" data-aos="fade-left" data-aos-duration="1200">
                 <div class="relative z-20 mx-auto w-full max-w-sm lg:max-w-md group">
                     <div class="absolute -inset-8 bg-gradient-to-tr from-lime-400/20 to-green-400/10 rounded-[4rem] blur-3xl"></div>
                     <div class="relative overflow-hidden rounded-[3rem] custom-shadow bg-white p-3 rotate-2 transition-transform duration-700 group-hover:rotate-0">
-                        <img src="/assets/img1.jpeg" alt="Momen Idul Fitri" 
+                        <img src="./assets/img1.jpeg" alt="Momen Idul Fitri" 
+                             loading="eager"
                              onerror="this.src='https://images.unsplash.com/photo-1565038930214-09566ed2149b?q=80&w=800&auto=format&fit=crop'"
                              class="w-full aspect-[4/5] object-cover rounded-[2.5rem]" />
                     </div>
                     
-                    <!-- Floating Badge -->
                     <div class="absolute -bottom-8 -left-8 bg-white/90 backdrop-blur-md p-6 rounded-[2rem] shadow-2xl border border-lime-100 floating">
                         <p class="serif text-3xl text-green-800 font-bold italic">Eid<span class="text-lime-500">.</span></p>
                         <p class="text-[9px] font-bold uppercase tracking-widest text-slate-400 mt-1">Mubarak 2026</p>
@@ -189,9 +197,9 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-                <!-- Highlight Card -->
                 <div class="md:col-span-6 group relative overflow-hidden rounded-[3rem] h-[550px] custom-shadow image-zoom-container" data-aos="fade-up">
-                    <img src="/assets/img4.JPG" 
+                    <img src="./assets/img4.JPG" 
+                         loading="lazy"
                          onerror="this.src='https://images.unsplash.com/photo-1590076214667-873d6f37314a?q=80&w=1200&auto=format&fit=crop'"
                          class="w-full h-full object-cover transition-transform duration-[2s]" />
                     <div class="absolute inset-0 bg-gradient-to-t from-green-950/90 via-green-900/20 to-transparent flex flex-col justify-end p-10">
@@ -201,10 +209,10 @@
                     </div>
                 </div>
 
-                <!-- Secondary Cards -->
                 <div class="md:col-span-6 flex flex-col gap-8">
                     <div class="group relative overflow-hidden rounded-[2.5rem] h-[250px] custom-shadow image-zoom-container" data-aos="fade-up" data-aos-delay="100">
-                        <img src="/assets/img3.jpeg" 
+                        <img src="./assets/img3.jpeg" 
+                             loading="lazy"
                              onerror="this.src='https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=800&auto=format&fit=crop'"
                              class="w-full h-full object-cover transition-transform duration-[2s]" />
                         <div class="absolute inset-0 bg-green-900/40 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center backdrop-blur-[2px]">
@@ -228,7 +236,6 @@
     <section id="pesan" class="py-32 px-6">
         <div class="max-w-4xl mx-auto text-center">
             <div class="relative py-24 px-8 md:px-20 bg-green-950 rounded-[4rem] overflow-hidden custom-shadow" data-aos="zoom-in">
-                <!-- Background Decoration -->
                 <div class="absolute -top-10 -right-10 w-40 h-40 bg-lime-500/20 rounded-full blur-3xl"></div>
                 <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-green-500/20 rounded-full blur-3xl"></div>
                 
@@ -240,7 +247,8 @@
                 <div class="flex flex-col items-center">
                     <div class="relative group">
                         <div class="absolute inset-0 bg-lime-400 rounded-full blur-xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
-                        <img src="/assets/img2.jpeg" 
+                        <img src="./assets/img2.jpeg" 
+                             loading="lazy"
                              onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Sagos'"
                              class="relative w-24 h-24 rounded-full border-4 border-green-800 object-cover shadow-2xl mb-6" />
                     </div>
@@ -275,20 +283,39 @@
         Pesan Berhasil Disalin
     </div>
 
+    <!-- Scripts dipindahkan ke akhir untuk performa -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        lucide.createIcons();
-
-        // Preloader Logic
-        window.addEventListener('load', () => {
+        // Logika penghilangan loader yang lebih agresif (cepat)
+        function hideLoader() {
             const loader = document.getElementById('loader');
-            loader.classList.add('opacity-0', 'pointer-events-none');
-        });
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    // Mulai animasi setelah loader hilang
+                    AOS.init({
+                        once: true,
+                        duration: 800,
+                        offset: 30,
+                        easing: 'ease-out-expo'
+                    });
+                }, 300);
+            }
+        }
 
-        AOS.init({
-            once: true,
-            duration: 1000,
-            offset: 50,
-            easing: 'ease-out-expo'
+        // Coba hilangkan loader saat DOM siap, jangan tunggu semua aset
+        if (document.readyState === 'complete') {
+            hideLoader();
+        } else {
+            window.addEventListener('load', hideLoader);
+        }
+
+        // Inisialisasi ikon
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
         });
 
         function copyGreeting() {
